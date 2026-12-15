@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Gootle Meet Eye Contact Overlay",
+  "version": "0.2",
+  "description": "Shows active speaker's face at top-center of screen. This makes you look almost into the webcam, helping eye contact.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*-*"],
+      "all_frames": true,
+      "js": [
+        "lib/wasm/vision_wasm_internal.js",
+        "lib/vision_bundle.js",
+        "content.js"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/blaze_face_short_range.tflite",
+        "lib/wasm/*"
+      ],
+      "matches": ["https://meet.google.com/*"]
+    }
+  ]
+}
